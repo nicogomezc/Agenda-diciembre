@@ -1,0 +1,1708 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Agenda Dic 2026</title>
+  <meta name="description" content="Agenda interactiva de estudio, exámenes y entregas - Diciembre 2026">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Agenda Dic">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Crect x='10' y='14' width='44' height='40' rx='8' fill='%231e293b' stroke='%2338bdf8' stroke-width='3'/%3E%3Cpath d='M22 34l7 7 14-15' fill='none' stroke='%2310b981' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='36' fill='%230f172a'/%3E%3Crect x='28' y='38' width='124' height='110' rx='20' fill='%231e293b' stroke='%2338bdf8' stroke-width='8'/%3E%3Cpath d='M62 96l20 20 38-42' fill='none' stroke='%2310b981' stroke-width='14' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="manifest" href="data:application/manifest+json;charset=utf-8,%7B%22name%22%3A%22Agenda%20Dic%202026%22%2C%22short_name%22%3A%22Agenda%20Dic%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230f172a%22%2C%22theme_color%22%3A%22%230f172a%22%7D">
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-hover: #26354d;
+      --border: #334155;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --text-sub: #cbd5e1;
+
+      --estudio: #38bdf8;
+      --estudio-bg: rgba(56, 189, 248, 0.14);
+      --examen: #f43f5e;
+      --examen-bg: rgba(244, 63, 94, 0.16);
+      --taller: #10b981;
+      --taller-bg: rgba(16, 185, 129, 0.15);
+      --consultas: #f59e0b;
+      --consultas-bg: rgba(245, 158, 11, 0.16);
+
+      --radius: 12px;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 16px;
+      line-height: 1.4;
+      min-height: 100%;
+    }
+
+    body {
+      padding-bottom: calc(28px + var(--safe-bottom));
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    button:focus-visible {
+      outline: 2px solid var(--estudio);
+      outline-offset: 2px;
+    }
+
+    .app {
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    /* Sticky Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(15, 23, 42, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: calc(10px + var(--safe-top)) 12px 10px;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--text);
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .btn-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 36px;
+      padding: 0 11px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 600;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .btn-pill:active {
+      background: var(--surface-hover);
+    }
+
+    .btn-pill.btn-today {
+      border-color: rgba(56, 189, 248, 0.5);
+      color: var(--estudio);
+    }
+
+    .btn-pill.btn-consultas {
+      border-color: rgba(245, 158, 11, 0.5);
+      color: var(--consultas);
+    }
+
+    .badge-count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--consultas);
+      color: #0f172a;
+    }
+
+    /* Overall progress */
+    .progress-block {
+      margin-bottom: 10px;
+    }
+
+    .progress-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 12px;
+      margin-bottom: 5px;
+    }
+
+    .progress-label {
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .progress-stat {
+      color: var(--text);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      background: #1e293b;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid #26354d;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--estudio);
+      border-radius: 999px;
+    }
+
+    .progress-fill.complete {
+      background: var(--taller);
+    }
+
+    /* Date strip */
+    .date-strip {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+      scroll-snap-type: x proximity;
+    }
+
+    .date-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    .date-pill {
+      position: relative;
+      flex: 0 0 auto;
+      min-width: 52px;
+      padding: 7px 6px 8px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      scroll-snap-align: center;
+    }
+
+    .date-pill-dow {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .date-pill-num {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .date-pill-dots {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      height: 6px;
+      margin-top: 2px;
+    }
+
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+    }
+
+    .dot-exam {
+      background: var(--examen);
+    }
+
+    .dot-done {
+      background: var(--taller);
+    }
+
+    .date-pill.is-today {
+      border-color: rgba(56, 189, 248, 0.55);
+    }
+
+    .date-pill.is-done {
+      border-color: rgba(16, 185, 129, 0.55);
+    }
+
+    .date-pill.active {
+      background: var(--estudio);
+      border-color: var(--estudio);
+    }
+
+    .date-pill.active .date-pill-dow,
+    .date-pill.active .date-pill-num {
+      color: #0f172a;
+    }
+
+    .date-pill.active .dot-exam {
+      background: #9f1239;
+    }
+
+    .date-pill.active .dot-done {
+      background: #065f46;
+    }
+
+    /* Main area */
+    .main {
+      padding: 12px;
+    }
+
+    /* Day header card */
+    .day-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .day-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .day-nav-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 9px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+      flex-shrink: 0;
+    }
+
+    .day-nav-btn:disabled {
+      opacity: 0.3;
+      cursor: default;
+    }
+
+    .day-info {
+      text-align: center;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .day-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .day-focus {
+      margin: 2px 0 0;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--estudio);
+    }
+
+    .day-focus.is-exam-day {
+      color: var(--examen);
+    }
+
+    .day-card .progress-track {
+      background: var(--bg);
+    }
+
+    /* Filter chips */
+    .filter-bar {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 2px 0 10px;
+      scrollbar-width: none;
+    }
+
+    .filter-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .filter-chip {
+      flex: 0 0 auto;
+      height: 34px;
+      padding: 0 11px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-sub);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .filter-chip.active {
+      background: var(--text);
+      color: #0f172a;
+      border-color: var(--text);
+    }
+
+    .filter-chip.active[data-filter="Examen"] {
+      background: var(--examen);
+      border-color: var(--examen);
+      color: #fff;
+    }
+
+    .filter-chip.active[data-filter="Estudio"] {
+      background: var(--estudio);
+      border-color: var(--estudio);
+      color: #0f172a;
+    }
+
+    .filter-chip.active[data-filter="Taller/Placa"] {
+      background: var(--taller);
+      border-color: var(--taller);
+      color: #0f172a;
+    }
+
+    .filter-chip.active[data-filter="Compras/Consultas"] {
+      background: var(--consultas);
+      border-color: var(--consultas);
+      color: #0f172a;
+    }
+
+    .chip-count {
+      font-size: 11px;
+      opacity: 0.8;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Task list */
+    .task-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .task-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--estudio);
+      border-radius: var(--radius);
+      padding: 12px 12px 12px 8px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .task-card[data-cat="Examen"] {
+      border-left-color: var(--examen);
+    }
+
+    .task-card[data-cat="Estudio"] {
+      border-left-color: var(--estudio);
+    }
+
+    .task-card[data-cat="Taller/Placa"] {
+      border-left-color: var(--taller);
+    }
+
+    .task-card[data-cat="Compras/Consultas"] {
+      border-left-color: var(--consultas);
+    }
+
+    .task-card.done {
+      opacity: 0.56;
+    }
+
+    .task-card.done .task-title {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    /* Large touch checkbox */
+    .check-wrap {
+      flex-shrink: 0;
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: -4px 0 -4px -2px;
+    }
+
+    .check-input {
+      position: absolute;
+      opacity: 0;
+      width: 1px;
+      height: 1px;
+      pointer-events: none;
+    }
+
+    .check-box {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 2px solid #64748b;
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .task-card.done .check-box {
+      background: var(--taller);
+      border-color: var(--taller);
+    }
+
+    .check-icon {
+      width: 17px;
+      height: 17px;
+      display: none;
+    }
+
+    .task-card.done .check-icon {
+      display: block;
+    }
+
+    .task-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .task-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 5px;
+    }
+
+    .cat-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+
+    .cat-Examen {
+      background: var(--examen-bg);
+      color: #fda4af;
+    }
+
+    .cat-Estudio {
+      background: var(--estudio-bg);
+      color: #7dd3fc;
+    }
+
+    .cat-Taller {
+      background: var(--taller-bg);
+      color: #6ee7b7;
+    }
+
+    .cat-Compras {
+      background: var(--consultas-bg);
+      color: #fcd34d;
+    }
+
+    .time-tag {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .task-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    .task-sub {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: var(--text-sub);
+      line-height: 1.35;
+    }
+
+    .task-inline-btn {
+      margin-top: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 10px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--consultas-bg);
+      color: #fcd34d;
+      border: 1px solid rgba(245, 158, 11, 0.4);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 28px 16px;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    .empty-state button {
+      margin-top: 10px;
+      color: var(--estudio);
+      font-weight: 600;
+      text-decoration: underline;
+    }
+
+    /* Footer */
+    .footer {
+      margin-top: 18px;
+      padding: 0 4px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .btn-reset {
+      color: var(--text-muted);
+      font-size: 12px;
+      padding: 6px 8px;
+      border-radius: 6px;
+    }
+
+    .btn-reset:active {
+      background: var(--surface);
+      color: var(--examen);
+    }
+
+    /* Modal Consultas Miércoles */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(2, 6, 23, 0.8);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 460px;
+      max-height: 86vh;
+      overflow-y: auto;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 14px calc(16px + var(--safe-bottom));
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--consultas);
+    }
+
+    .modal-sub {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .modal-close {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 20px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .consulta-group {
+      margin-bottom: 12px;
+    }
+
+    .consulta-group-title {
+      margin: 0 0 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--estudio);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .consulta-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--consultas);
+      border-radius: 10px;
+      padding: 10px 10px 10px 6px;
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+
+    .consulta-item.done {
+      opacity: 0.55;
+    }
+
+    .consulta-item.done .consulta-text {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .consulta-text {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.35;
+      padding-top: 2px;
+    }
+
+    .consulta-item.done .check-box {
+      background: var(--taller);
+      border-color: var(--taller);
+    }
+
+    .consulta-item.done .check-icon {
+      display: block;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(16px + var(--safe-bottom));
+      transform: translateX(-50%);
+      z-index: 60;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--estudio);
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      display: none;
+      max-width: 90vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="top-bar">
+        <div class="brand">
+          <h1 class="brand-title">Agenda Dic 2026</h1>
+          <span class="brand-sub">6 al 18 de diciembre</span>
+        </div>
+        <div class="top-actions">
+          <button type="button" id="btnToday" class="btn-pill btn-today" aria-label="Ir al día de hoy">Hoy</button>
+          <button type="button" id="btnConsultas" class="btn-pill btn-consultas" aria-haspopup="dialog">
+            Consultas Mié
+            <span id="consultasBadge" class="badge-count">3</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="progress-block" aria-label="Progreso general">
+        <div class="progress-row">
+          <span class="progress-label">Progreso general</span>
+          <span id="overallStat" class="progress-stat">0/0 · 0%</span>
+        </div>
+        <div class="progress-track">
+          <div id="overallFill" class="progress-fill"></div>
+        </div>
+      </div>
+
+      <nav id="dateStrip" class="date-strip" aria-label="Selector de días"></nav>
+    </header>
+
+    <main class="main">
+      <section class="day-card" aria-label="Resumen del día">
+        <div class="day-card-top">
+          <button type="button" id="btnPrevDay" class="day-nav-btn" aria-label="Día anterior">&lsaquo;</button>
+          <div class="day-info">
+            <h2 id="dayTitle" class="day-title"></h2>
+            <p id="dayFocus" class="day-focus"></p>
+          </div>
+          <button type="button" id="btnNextDay" class="day-nav-btn" aria-label="Día siguiente">&rsaquo;</button>
+        </div>
+        <div class="progress-row">
+          <span class="progress-label">Progreso del día</span>
+          <span id="dayStat" class="progress-stat">0/0 · 0%</span>
+        </div>
+        <div class="progress-track">
+          <div id="dayFill" class="progress-fill"></div>
+        </div>
+      </section>
+
+      <div id="filterBar" class="filter-bar" role="tablist" aria-label="Filtrar por tipo de tarea"></div>
+
+      <section id="taskList" class="task-list" aria-label="Tareas del día"></section>
+
+      <footer class="footer">
+        <span id="footerDateInfo"></span>
+        <button type="button" id="btnReset" class="btn-reset">Reiniciar progreso</button>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Modal Consultas Miércoles 9 -->
+  <div id="consultasModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="consultasModalTitle">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div>
+          <h2 id="consultasModalTitle" class="modal-title">Consultas Miércoles 9</h2>
+          <p class="modal-sub">Para leer y tachar en el colegio antes de salir</p>
+        </div>
+        <button type="button" id="btnCloseModal" class="modal-close" aria-label="Cerrar">&times;</button>
+      </div>
+      <div id="consultasBody"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY_TASKS = 'agenda_dic_2026_tasks_v1';
+      const STORAGE_KEY_CONSULTAS = 'agenda_dic_2026_consultas_v1';
+
+      const CONSULTAS_DATA = [
+        {
+          group: 'Prof. Programación',
+          items: [
+            {
+              id: 'c-prog-1',
+              text: '1) ¿Qué hay que presentar exactamente en la instancia de Proyecto?'
+            },
+            {
+              id: 'c-prog-2',
+              text: '2) ¿Se pueden usar los apuntes en los exámenes de C (Jue 10) y Microcontrolador (Mar 15)?'
+            }
+          ]
+        },
+        {
+          group: 'Profs. Taller (Automatización, Control, Montaje, Potencia)',
+          items: [
+            {
+              id: 'c-taller-1',
+              text: 'Días y horarios exactos disponibles entre Jue 10 y Vie 18 para mostrar secuencias y placas.'
+            }
+          ]
+        }
+      ];
+
+      const SCHEDULE = [
+        {
+          date: '2026-12-06',
+          dow: 'Dom',
+          dayNum: '6',
+          label: 'Domingo 6 Dic',
+          focus: 'Arranque y desbloqueo',
+          tasks: [
+            {
+              id: 'd06-1',
+              cat: 'Estudio',
+              time: 'Bloque 1 · 45m',
+              title: 'AMSE - Bode desde cero',
+              sub: 'Trazado asintótico básico (polos, ceros, pendientes -20dB/dec y frecuencia de corte).'
+            },
+            {
+              id: 'd06-2',
+              cat: 'Estudio',
+              time: 'Bloque 2 · 45m',
+              title: 'Programación C',
+              sub: 'Repaso de punteros, structs, manejo de archivos y lectura de JSON.'
+            },
+            {
+              id: 'd06-3',
+              cat: 'Estudio',
+              time: 'Bloque 3 · 40m',
+              title: 'Potencia - Dispositivos y Reguladores',
+              sub: 'Repaso general (nivel 7/10, afianzar curvas y fórmulas clave).'
+            },
+            {
+              id: 'd06-4',
+              cat: 'Estudio',
+              time: 'Bloque 4 · 30m',
+              title: 'Lengua 1° Cuatrimestre',
+              sub: 'Repaso rápido de ejes separados aplicados a Cadáver exquisito.'
+            }
+          ]
+        },
+        {
+          date: '2026-12-07',
+          dow: 'Lun',
+          dayNum: '7',
+          label: 'Lunes 7 Dic',
+          focus: 'Foco Jueves 10 + Miércoles 9',
+          tasks: [
+            {
+              id: 'd07-1',
+              cat: 'Estudio',
+              time: 'Mañana · 1h',
+              title: 'AMSE - Filtros y Bode',
+              sub: 'Resolver 2 ejercicios completos de filtros pasivos/activos y diagrama de Bode.'
+            },
+            {
+              id: 'd07-2',
+              cat: 'Estudio',
+              time: 'Tarde · 1h 30m',
+              title: 'Programación C',
+              sub: 'Practicar ejercicios de código en C (múltiples archivos, puerto serie y sockets).'
+            },
+            {
+              id: 'd07-3',
+              cat: 'Estudio',
+              time: 'Tarde · 1h',
+              title: 'Potencia - Convertidores y Fuente Real',
+              sub: 'Practicar resolución de ejercicios con los apuntes.'
+            }
+          ]
+        },
+        {
+          date: '2026-12-08',
+          dow: 'Mar',
+          dayNum: '8',
+          label: 'Martes 8 Dic',
+          focus: 'Cierre Miércoles 9 + Adelanto Jueves',
+          tasks: [
+            {
+              id: 'd08-1',
+              cat: 'Estudio',
+              time: 'Mañana · 1h',
+              title: 'Potencia - Dispositivos y Reguladores',
+              sub: 'Repaso final y hoja de fórmulas para mañana.'
+            },
+            {
+              id: 'd08-2',
+              cat: 'Estudio',
+              time: 'Mañana · 45m',
+              title: 'Lengua 1° Cuatrimestre',
+              sub: 'Simulacro de respuestas con los ejes del 1°C.'
+            },
+            {
+              id: 'd08-3',
+              cat: 'Estudio',
+              time: 'Tarde · 1h 30m',
+              title: 'Programación C + Bode',
+              sub: 'Práctica mixta final para no llegar saturado el miércoles.'
+            }
+          ]
+        },
+        {
+          date: '2026-12-09',
+          dow: 'Mié',
+          dayNum: '9',
+          label: 'Miércoles 9 Dic',
+          focus: 'DÍA DE EXÁMENES 1',
+          isExamDay: true,
+          tasks: [
+            {
+              id: 'd09-1',
+              cat: 'Examen',
+              time: 'Examen',
+              title: 'EXAMEN: Potencia (Dispositivos y Reguladores)',
+              sub: 'Instancia de evaluación.'
+            },
+            {
+              id: 'd09-2',
+              cat: 'Examen',
+              time: 'Examen',
+              title: 'EXAMEN: Lengua (1° Cuatrimestre)',
+              sub: 'Instancia de evaluación.'
+            },
+            {
+              id: 'd09-3',
+              cat: 'Compras/Consultas',
+              time: 'En el colegio',
+              title: 'Hacer preguntas clave a profesores de Programación y Taller antes de salir',
+              sub: 'Consultar instancia de Proyecto, uso de apuntes y horarios de taller.',
+              openConsultas: true
+            },
+            {
+              id: 'd09-4',
+              cat: 'Taller/Placa',
+              time: 'Tarde · 3h',
+              title: 'Terminar Placa TP2 Montaje',
+              sub: 'Planchar lado componentes, soldar y medir continuidad en casa.'
+            },
+            {
+              id: 'd09-5',
+              cat: 'Estudio',
+              time: 'Noche · 1h 30m',
+              title: 'Repaso nocturno',
+              sub: 'Repaso rápido de Convertidores/Fuente real, C y Bode para mañana.'
+            }
+          ]
+        },
+        {
+          date: '2026-12-10',
+          dow: 'Jue',
+          dayNum: '10',
+          label: 'Jueves 10 Dic',
+          focus: 'DÍA DE EXÁMENES 2 - Pico de carga',
+          isExamDay: true,
+          tasks: [
+            {
+              id: 'd10-1',
+              cat: 'Examen',
+              time: 'Examen',
+              title: 'EXAMEN: Potencia (Convertidores y Fuente Real)',
+              sub: 'Instancia de evaluación.'
+            },
+            {
+              id: 'd10-2',
+              cat: 'Examen',
+              time: 'Examen',
+              title: 'EXAMEN: Programación (Evaluación de C)',
+              sub: 'Instancia de evaluación.'
+            },
+            {
+              id: 'd10-3',
+              cat: 'Examen',
+              time: 'Examen',
+              title: 'EXAMEN: AMSE (Filtros y Bode)',
+              sub: 'Instancia de evaluación.'
+            },
+            {
+              id: 'd10-4',
+              cat: 'Compras/Consultas',
+              time: 'A la salida',
+              title: 'Comprar componentes de Placa TP3 Montaje',
+              sub: 'Ir a la salida con la lista en mano.'
+            },
+            {
+              id: 'd10-5',
+              cat: 'Estudio',
+              time: 'Tarde/Noche · 1h 30m',
+              title: 'Lengua 2°C + Termistores',
+              sub: 'Repasar ejes de Lengua 2°C y curvas/acondicionamiento de Termistores NTC/PTC.'
+            }
+          ]
+        },
+        {
+          date: '2026-12-11',
+          dow: 'Vie',
+          dayNum: '11',
+          label: 'Viernes 11 Dic',
+          focus: 'DÍA DE EXÁMENES 3',
+          isExamDay: true,
+          tasks: [
+            {
+              id: 'd11-1',
+              cat: 'Examen',
+              time: 'Examen',
+              title: 'EXAMEN: Lengua (2° Cuatrimestre)',
+              sub: 'Instancia de evaluación.'
+            },
+            {
+              id: 'd11-2',
+              cat: 'Examen',
+              time: 'Examen',
+              title: 'EXAMEN: Control (Recuperatorio Termistores)',
+              sub: 'Instancia de evaluación.'
+            },
+            {
+              id: 'd11-3',
+              cat: 'Taller/Placa',
+              time: 'En taller',
+              title: 'Entregar/Mostrar Placa TP2 de Montaje',
+              sub: 'Si el profesor está en taller.'
+            },
+            {
+              id: 'd11-4',
+              cat: 'Taller/Placa',
+              time: 'Tarde · 2h',
+              title: 'Diseñar PCB Placa TP3 en Altium',
+              sub: 'Dejar listo el diseño para transferir/grabar.'
+            }
+          ]
+        },
+        {
+          date: '2026-12-12',
+          dow: 'Sáb',
+          dayNum: '12',
+          label: 'Sábado 12 Dic',
+          focus: 'Taller y Placas',
+          tasks: [
+            {
+              id: 'd12-1',
+              cat: 'Taller/Placa',
+              time: 'Mañana · 3h',
+              title: 'Fabricar y soldar Placa TP3 Montaje',
+              sub: 'Transferencia, atacado con percloruro, perforado y soldadura.'
+            },
+            {
+              id: 'd12-2',
+              cat: 'Taller/Placa',
+              time: 'Tarde · 2h 30m',
+              title: 'Automatización - TwidoSuite',
+              sub: 'Programar y simular las 4 secuencias del TP3 y las 2 secuencias del TP4.'
+            }
+          ]
+        },
+        {
+          date: '2026-12-13',
+          dow: 'Dom',
+          dayNum: '13',
+          label: 'Domingo 13 Dic',
+          focus: 'Inverter + Seguridad en AMSE',
+          tasks: [
+            {
+              id: 'd13-1',
+              cat: 'Taller/Placa',
+              time: 'Mañana · 3h',
+              title: 'Diseñar PCB Proyecto Inverter en Altium',
+              sub: 'Esquema y ruteo con los componentes ya comprados.'
+            },
+            {
+              id: 'd13-2',
+              cat: 'Estudio',
+              time: 'Tarde · 2h',
+              title: 'AMSE - Transformada de Laplace',
+              sub: 'Punto crítico: tabla de transformadas, fracciones simples y circuitos en dominio s.'
+            }
+          ]
+        },
+        {
+          date: '2026-12-14',
+          dow: 'Lun',
+          dayNum: '14',
+          label: 'Lunes 14 Dic',
+          focus: 'Microcontrolador + Álgebra de Bloques',
+          tasks: [
+            {
+              id: 'd14-1',
+              cat: 'Estudio',
+              time: 'Mañana · 2h',
+              title: 'Programación - Microcontrolador RP2040/RP2350',
+              sub: 'Repaso de registros, ADC, UART, puerto serie e interrupciones.'
+            },
+            {
+              id: 'd14-2',
+              cat: 'Estudio',
+              time: 'Tarde · 2h',
+              title: 'AMSE - Álgebra de Bloques',
+              sub: 'Punto crítico: reducción de lazos, bloques en serie/paralelo y función de transferencia.'
+            },
+            {
+              id: 'd14-3',
+              cat: 'Taller/Placa',
+              time: 'Tarde · 2h',
+              title: 'Armar/soldar Placa Proyecto Inverter',
+              sub: 'Armado y soldadura de componentes.'
+            }
+          ]
+        },
+        {
+          date: '2026-12-15',
+          dow: 'Mar',
+          dayNum: '15',
+          label: 'Martes 15 Dic',
+          focus: 'DÍA DE EXÁMENES 4',
+          isExamDay: true,
+          tasks: [
+            {
+              id: 'd15-1',
+              cat: 'Examen',
+              time: 'Examen',
+              title: 'EXAMEN: Programación (Evaluación de Microcontrolador)',
+              sub: 'Instancia de evaluación.'
+            },
+            {
+              id: 'd15-2',
+              cat: 'Taller/Placa',
+              time: 'En taller',
+              title: 'Mostrar en taller: Placa TP3 + Secuencias + Control',
+              sub: 'Placa TP3 Montaje + Secuencias Automatización (TP3 y TP4) + TPs 2 y 4 de Control (si están listos).'
+            },
+            {
+              id: 'd15-3',
+              cat: 'Estudio',
+              time: 'Tarde · 2h 30m',
+              title: 'AMSE - Simulacro Laplace y Bloques',
+              sub: 'Resolver ejercicios tipo parcial completos.'
+            }
+          ]
+        },
+        {
+          date: '2026-12-16',
+          dow: 'Mié',
+          dayNum: '16',
+          label: 'Miércoles 16 Dic',
+          focus: 'DÍA DE EXÁMENES 5',
+          isExamDay: true,
+          tasks: [
+            {
+              id: 'd16-1',
+              cat: 'Examen',
+              time: 'Examen',
+              title: 'EXAMEN: AMSE (Transformada de Laplace y Álgebra de Bloques)',
+              sub: 'Instancia de evaluación.'
+            },
+            {
+              id: 'd16-2',
+              cat: 'Taller/Placa',
+              time: 'Tarde · 2h',
+              title: 'Pruebas finales Proyecto Inverter',
+              sub: 'Verificar señales PWM y etapa de potencia.'
+            }
+          ]
+        },
+        {
+          date: '2026-12-17',
+          dow: 'Jue',
+          dayNum: '17',
+          label: 'Jueves 17 Dic',
+          focus: 'Cierre Digitales y Entregas',
+          tasks: [
+            {
+              id: 'd17-1',
+              cat: 'Estudio',
+              time: 'Mañana · 2h',
+              title: 'Digitales - Timers',
+              sub: 'Repaso de registros de timers, interrupciones periódicas, PWM y captura.'
+            },
+            {
+              id: 'd17-2',
+              cat: 'Taller/Placa',
+              time: 'En taller',
+              title: 'Mostrar en taller: Proyecto Inverter y entregas pendientes',
+              sub: 'Proyecto Inverter (Potencia/Digitales) y cualquier entrega pendiente de Control/Automatización.'
+            }
+          ]
+        },
+        {
+          date: '2026-12-18',
+          dow: 'Vie',
+          dayNum: '18',
+          label: 'Viernes 18 Dic',
+          focus: 'CIERRE FINAL',
+          isExamDay: true,
+          tasks: [
+            {
+              id: 'd18-1',
+              cat: 'Examen',
+              time: 'Examen',
+              title: 'EXAMEN: Digitales (Timers)',
+              sub: 'Instancia de evaluación.'
+            },
+            {
+              id: 'd18-2',
+              cat: 'Taller/Placa',
+              time: 'En taller',
+              title: 'Última ventana de firma de libretas / muestra de trabajos pendientes',
+              sub: 'Cierre de entregas y firma de libretas.'
+            }
+          ]
+        }
+      ];
+
+      const FILTERS = ['Todas', 'Examen', 'Estudio', 'Taller/Placa', 'Compras/Consultas'];
+
+      const CHECK_SVG = '<svg class="check-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.5 10.5L8.2 14.2L15.8 6.3" stroke="#0f172a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+      function loadState(key) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : {};
+        } catch (err) {
+          return {};
+        }
+      }
+
+      function saveState(key, data) {
+        try {
+          localStorage.setItem(key, JSON.stringify(data));
+        } catch (err) {
+          // Storage unavailable
+        }
+      }
+
+      function getLocalISODate() {
+        const now = new Date();
+        const y = now.getFullYear();
+        const m = String(now.getMonth() + 1).padStart(2, '0');
+        const d = String(now.getDate()).padStart(2, '0');
+        return y + '-' + m + '-' + d;
+      }
+
+      function getTodayIndex() {
+        const today = getLocalISODate();
+        const exact = SCHEDULE.findIndex(function (d) { return d.date === today; });
+        if (exact !== -1) return { index: exact, exact: true, today: today };
+        if (today < SCHEDULE[0].date) return { index: 0, exact: false, today: today };
+        return { index: SCHEDULE.length - 1, exact: false, today: today };
+      }
+
+      function catClass(cat) {
+        if (cat === 'Examen') return 'cat-Examen';
+        if (cat === 'Estudio') return 'cat-Estudio';
+        if (cat === 'Taller/Placa') return 'cat-Taller';
+        return 'cat-Compras';
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      // App state
+      let completedTasks = loadState(STORAGE_KEY_TASKS);
+      let completedConsultas = loadState(STORAGE_KEY_CONSULTAS);
+      let activeFilter = 'Todas';
+      const initialToday = getTodayIndex();
+      let selectedDayIndex = initialToday.index;
+      let toastTimer = null;
+
+      // DOM elements
+      const elDateStrip = document.getElementById('dateStrip');
+      const elOverallStat = document.getElementById('overallStat');
+      const elOverallFill = document.getElementById('overallFill');
+      const elDayTitle = document.getElementById('dayTitle');
+      const elDayFocus = document.getElementById('dayFocus');
+      const elDayStat = document.getElementById('dayStat');
+      const elDayFill = document.getElementById('dayFill');
+      const elFilterBar = document.getElementById('filterBar');
+      const elTaskList = document.getElementById('taskList');
+      const elBtnToday = document.getElementById('btnToday');
+      const elBtnPrevDay = document.getElementById('btnPrevDay');
+      const elBtnNextDay = document.getElementById('btnNextDay');
+      const elBtnConsultas = document.getElementById('btnConsultas');
+      const elConsultasBadge = document.getElementById('consultasBadge');
+      const elConsultasModal = document.getElementById('consultasModal');
+      const elConsultasBody = document.getElementById('consultasBody');
+      const elBtnCloseModal = document.getElementById('btnCloseModal');
+      const elBtnReset = document.getElementById('btnReset');
+      const elFooterDateInfo = document.getElementById('footerDateInfo');
+      const elToast = document.getElementById('toast');
+
+      function showToast(msg) {
+        elToast.textContent = msg;
+        elToast.classList.add('show');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          elToast.classList.remove('show');
+        }, 2200);
+      }
+
+      function renderOverallProgress() {
+        let total = 0;
+        let done = 0;
+        for (let i = 0; i < SCHEDULE.length; i++) {
+          const tasks = SCHEDULE[i].tasks;
+          total += tasks.length;
+          for (let j = 0; j < tasks.length; j++) {
+            if (completedTasks[tasks[j].id]) done++;
+          }
+        }
+        const pct = total ? Math.round((done / total) * 100) : 0;
+        elOverallStat.textContent = done + '/' + total + ' · ' + pct + '%';
+        elOverallFill.style.width = pct + '%';
+        elOverallFill.classList.toggle('complete', pct === 100 && total > 0);
+      }
+
+      function renderDateStrip(scrollToActive) {
+        const todayStr = getLocalISODate();
+        let html = '';
+        for (let i = 0; i < SCHEDULE.length; i++) {
+          const day = SCHEDULE[i];
+          const total = day.tasks.length;
+          let done = 0;
+          let hasExam = false;
+          for (let j = 0; j < total; j++) {
+            if (completedTasks[day.tasks[j].id]) done++;
+            if (day.tasks[j].cat === 'Examen') hasExam = true;
+          }
+          const isDone = total > 0 && done === total;
+          const isToday = day.date === todayStr;
+          const isActive = i === selectedDayIndex;
+
+          const classes = ['date-pill'];
+          if (isActive) classes.push('active');
+          if (isToday) classes.push('is-today');
+          if (isDone) classes.push('is-done');
+
+          html +=
+            '<button type="button" class="' + classes.join(' ') + '" data-day-index="' + i + '" aria-pressed="' + (isActive ? 'true' : 'false') + '">' +
+              '<span class="date-pill-dow">' + escapeHtml(day.dow) + '</span>' +
+              '<span class="date-pill-num">' + escapeHtml(day.dayNum) + '</span>' +
+              '<span class="date-pill-dots">' +
+                (hasExam ? '<span class="dot dot-exam" title="Examen"></span>' : '') +
+                (isDone ? '<span class="dot dot-done" title="Día completado"></span>' : '') +
+              '</span>' +
+            '</button>';
+        }
+        elDateStrip.innerHTML = html;
+
+        if (scrollToActive) {
+          const activeBtn = elDateStrip.querySelector('.date-pill.active');
+          if (activeBtn && typeof activeBtn.scrollIntoView === 'function') {
+            activeBtn.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'auto' });
+          }
+        }
+      }
+
+      function renderDayHeader() {
+        const day = SCHEDULE[selectedDayIndex];
+        elDayTitle.textContent = day.label;
+        elDayFocus.textContent = day.focus;
+        elDayFocus.classList.toggle('is-exam-day', Boolean(day.isExamDay));
+
+        const total = day.tasks.length;
+        let done = 0;
+        for (let i = 0; i < total; i++) {
+          if (completedTasks[day.tasks[i].id]) done++;
+        }
+        const pct = total ? Math.round((done / total) * 100) : 0;
+        elDayStat.textContent = done + '/' + total + ' · ' + pct + '%';
+        elDayFill.style.width = pct + '%';
+        elDayFill.classList.toggle('complete', pct === 100 && total > 0);
+
+        elBtnPrevDay.disabled = selectedDayIndex === 0;
+        elBtnNextDay.disabled = selectedDayIndex === SCHEDULE.length - 1;
+      }
+
+      function renderFilterBar() {
+        const day = SCHEDULE[selectedDayIndex];
+        const counts = { 'Todas': day.tasks.length };
+        for (let i = 0; i < day.tasks.length; i++) {
+          const cat = day.tasks[i].cat;
+          counts[cat] = (counts[cat] || 0) + 1;
+        }
+
+        let html = '';
+        for (let i = 0; i < FILTERS.length; i++) {
+          const f = FILTERS[i];
+          const count = counts[f] || 0;
+          const isActive = activeFilter === f;
+          html +=
+            '<button type="button" role="tab" aria-selected="' + (isActive ? 'true' : 'false') + '" class="filter-chip' + (isActive ? ' active' : '') + '" data-filter="' + escapeHtml(f) + '">' +
+              '<span>' + escapeHtml(f) + '</span>' +
+              '<span class="chip-count">' + count + '</span>' +
+            '</button>';
+        }
+        elFilterBar.innerHTML = html;
+      }
+
+      function renderTasks() {
+        const day = SCHEDULE[selectedDayIndex];
+        const visibleTasks = activeFilter === 'Todas'
+          ? day.tasks
+          : day.tasks.filter(function (t) { return t.cat === activeFilter; });
+
+        if (visibleTasks.length === 0) {
+          elTaskList.innerHTML =
+            '<div class="empty-state">' +
+              '<div>No hay tareas de <strong>' + escapeHtml(activeFilter) + '</strong> para este día.</div>' +
+              '<button type="button" id="btnClearFilter">Ver todas las tareas del día</button>' +
+            '</div>';
+          return;
+        }
+
+        let html = '';
+        for (let i = 0; i < visibleTasks.length; i++) {
+          const t = visibleTasks[i];
+          const isDone = Boolean(completedTasks[t.id]);
+          html +=
+            '<article class="task-card' + (isDone ? ' done' : '') + '" data-task-id="' + escapeHtml(t.id) + '" data-cat="' + escapeHtml(t.cat) + '">' +
+              '<label class="check-wrap" aria-label="Marcar ' + escapeHtml(t.title) + '">' +
+                '<input type="checkbox" class="check-input" ' + (isDone ? 'checked' : '') + '>' +
+                '<span class="check-box">' + CHECK_SVG + '</span>' +
+              '</label>' +
+              '<div class="task-body">' +
+                '<div class="task-meta">' +
+                  '<span class="cat-tag ' + catClass(t.cat) + '">' + escapeHtml(t.cat) + '</span>' +
+                  '<span class="time-tag">' + escapeHtml(t.time) + '</span>' +
+                '</div>' +
+                '<h3 class="task-title">' + escapeHtml(t.title) + '</h3>' +
+                (t.sub ? '<p class="task-sub">' + escapeHtml(t.sub) + '</p>' : '') +
+                (t.openConsultas ? '<button type="button" class="task-inline-btn" data-open-consultas="true">Abrir lista de Consultas Mié &rarr;</button>' : '') +
+              '</div>' +
+            '</article>';
+        }
+        elTaskList.innerHTML = html;
+      }
+
+      function renderConsultas() {
+        let pending = 0;
+        let html = '';
+        for (let i = 0; i < CONSULTAS_DATA.length; i++) {
+          const group = CONSULTAS_DATA[i];
+          html += '<div class="consulta-group"><h3 class="consulta-group-title">' + escapeHtml(group.group) + '</h3>';
+          for (let j = 0; j < group.items.length; j++) {
+            const item = group.items[j];
+            const isDone = Boolean(completedConsultas[item.id]);
+            if (!isDone) pending++;
+            html +=
+              '<div class="consulta-item' + (isDone ? ' done' : '') + '" data-consulta-id="' + escapeHtml(item.id) + '">' +
+                '<label class="check-wrap" aria-label="Marcar consulta">' +
+                  '<input type="checkbox" class="check-input" ' + (isDone ? 'checked' : '') + '>' +
+                  '<span class="check-box">' + CHECK_SVG + '</span>' +
+                '</label>' +
+                '<div class="consulta-text">' + escapeHtml(item.text) + '</div>' +
+              '</div>';
+          }
+          html += '</div>';
+        }
+        elConsultasBody.innerHTML = html;
+        elConsultasBadge.textContent = String(pending);
+        elConsultasBadge.style.display = pending > 0 ? 'inline-flex' : 'none';
+      }
+
+      function renderAll(scrollDate) {
+        renderOverallProgress();
+        renderDateStrip(scrollDate);
+        renderDayHeader();
+        renderFilterBar();
+        renderTasks();
+        renderConsultas();
+      }
+
+      function toggleTask(taskId) {
+        if (completedTasks[taskId]) {
+          delete completedTasks[taskId];
+        } else {
+          completedTasks[taskId] = true;
+        }
+        saveState(STORAGE_KEY_TASKS, completedTasks);
+        renderOverallProgress();
+        renderDateStrip(false);
+        renderDayHeader();
+        renderTasks();
+      }
+
+      function toggleConsulta(consultaId) {
+        if (completedConsultas[consultaId]) {
+          delete completedConsultas[consultaId];
+        } else {
+          completedConsultas[consultaId] = true;
+        }
+        saveState(STORAGE_KEY_CONSULTAS, completedConsultas);
+        renderConsultas();
+      }
+
+      function openConsultasModal() {
+        elConsultasModal.classList.add('open');
+        elBtnCloseModal.focus();
+      }
+
+      function closeConsultasModal() {
+        elConsultasModal.classList.remove('open');
+      }
+
+      // Event listeners
+      elDateStrip.addEventListener('click', function (e) {
+        const btn = e.target.closest('.date-pill');
+        if (!btn) return;
+        const idx = Number(btn.getAttribute('data-day-index'));
+        if (!Number.isNaN(idx) && idx !== selectedDayIndex) {
+          selectedDayIndex = idx;
+          renderAll(true);
+        }
+      });
+
+      elBtnPrevDay.addEventListener('click', function () {
+        if (selectedDayIndex > 0) {
+          selectedDayIndex--;
+          renderAll(true);
+        }
+      });
+
+      elBtnNextDay.addEventListener('click', function () {
+        if (selectedDayIndex < SCHEDULE.length - 1) {
+          selectedDayIndex++;
+          renderAll(true);
+        }
+      });
+
+      elBtnToday.addEventListener('click', function () {
+        const info = getTodayIndex();
+        selectedDayIndex = info.index;
+        activeFilter = 'Todas';
+        renderAll(true);
+        if (info.exact) {
+          showToast('Hoy: ' + SCHEDULE[info.index].label);
+        } else {
+          showToast('Fecha fuera del 6–18 Dic · Mostrando ' + SCHEDULE[info.index].label);
+        }
+      });
+
+      elFilterBar.addEventListener('click', function (e) {
+        const chip = e.target.closest('.filter-chip');
+        if (!chip) return;
+        const filter = chip.getAttribute('data-filter');
+        if (filter && filter !== activeFilter) {
+          activeFilter = filter;
+          renderFilterBar();
+          renderTasks();
+        }
+      });
+
+      elTaskList.addEventListener('click', function (e) {
+        if (e.target.id === 'btnClearFilter') {
+          activeFilter = 'Todas';
+          renderFilterBar();
+          renderTasks();
+          return;
+        }
+        if (e.target.closest('[data-open-consultas="true"]')) {
+          e.stopPropagation();
+          openConsultasModal();
+          return;
+        }
+        const card = e.target.closest('.task-card');
+        if (!card) return;
+        // Prevent double-toggle when clicking label/checkbox directly
+        if (e.target.tagName === 'INPUT') return;
+        if (e.target.closest('label')) {
+          e.preventDefault();
+        }
+        const taskId = card.getAttribute('data-task-id');
+        if (taskId) toggleTask(taskId);
+      });
+
+      elConsultasBody.addEventListener('click', function (e) {
+        const item = e.target.closest('.consulta-item');
+        if (!item) return;
+        if (e.target.tagName === 'INPUT') return;
+        if (e.target.closest('label')) {
+          e.preventDefault();
+        }
+        const id = item.getAttribute('data-consulta-id');
+        if (id) toggleConsulta(id);
+      });
+
+      elBtnConsultas.addEventListener('click', openConsultasModal);
+      elBtnCloseModal.addEventListener('click', closeConsultasModal);
+      elConsultasModal.addEventListener('click', function (e) {
+        if (e.target === elConsultasModal) closeConsultasModal();
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && elConsultasModal.classList.contains('open')) {
+          closeConsultasModal();
+        }
+      });
+
+      elBtnReset.addEventListener('click', function () {
+        if (window.confirm('¿Reiniciar todos los checkboxes guardados?')) {
+          completedTasks = {};
+          completedConsultas = {};
+          saveState(STORAGE_KEY_TASKS, completedTasks);
+          saveState(STORAGE_KEY_CONSULTAS, completedConsultas);
+          renderAll(false);
+          showToast('Progreso reiniciado');
+        }
+      });
+
+      // Footer date info
+      elFooterDateInfo.textContent = 'Guardado automático local · Hoy: ' + getLocalISODate();
+
+      // Initial render
+      renderAll(true);
+    })();
+  </script>
+</body>
+</html>
